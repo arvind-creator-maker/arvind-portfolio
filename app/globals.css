@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-switzer: "Switzer", sans-serif;
+  --font-khand: "Khand", sans-serif;
+  --color-accent: #d90429;
+}
+
+body {
+  font-family: var(--font-switzer);
+  @apply text-black bg-white antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-khand);
+}

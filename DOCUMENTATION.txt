@@ -1,0 +1,238 @@
+================================================================================
+ARVIND RATHOR PORTFOLIO — SIMPLE PROJECT GUIDE
+================================================================================
+This file explains what this website is made of, what each file does, and how
+to run or change it. Written in simple language.
+================================================================================
+
+
+1. WHAT THIS SITE IS BUILT WITH
+================================================================================
+
+THE MAIN TOOLS
+--------------
+• Next.js — This is the framework. It decides which page to show when someone
+  visits a link (like /about or /projects). It also makes it easy to put the
+  site online on Vercel.
+
+• React — The library that builds the pieces you see on screen (buttons, text,
+  sections). Next.js uses React underneath.
+
+• TypeScript — A stricter way to write JavaScript. It helps catch mistakes
+  before the site runs.
+
+STYLING (HOW IT LOOKS)
+----------------------
+• Tailwind CSS — Used for colours, spacing, font sizes, and making the site
+  work on mobile and desktop. You add small classes to elements instead of
+  writing long CSS files.
+
+• globals.css — One file that sets the main font, the red accent colour, and
+  loads Tailwind. Change the red or fonts here if you want.
+
+FONTS
+-----
+• Switzer — Used for normal text (paragraphs, descriptions).
+• Khand — Used for big titles, section headings, and buttons.
+
+Both come from Fontshare and are loaded in the main layout.
+
+ICONS
+-----
+• Lucide React — Only the menu icon (hamburger) and close (X) on mobile. Light
+  and simple.
+
+WHAT WE DID NOT USE
+-------------------
+No database, no login, no blog backend, no heavy animations. Just a simple
+website that you can edit and put online easily.
+
+
+2. HOW TO RUN AND PUT THE SITE ONLINE
+================================================================================
+
+WORK ON IT ON YOUR COMPUTER
+---------------------------
+• Open terminal in the project folder.
+• Run: npm run dev
+• Open the browser at: http://localhost:3000
+• Edit any file and save — the page will refresh and show your changes.
+
+MAKE A VERSION READY FOR THE INTERNET
+-------------------------------------
+• Run: npm run build
+• This checks the code and creates the final files in a folder called .next
+
+RUN THAT FINAL VERSION LOCALLY (OPTIONAL)
+-----------------------------------------
+• First run: npm run build
+• Then run: npm start
+• You can see how the site will behave when it’s live.
+
+CHECK CODE FOR MISTAKES
+-----------------------
+• Run: npm run lint
+• It will point out style or small errors. Fix them if you want cleaner code.
+
+PUT IT ONLINE (e.g. VERCEL)
+---------------------------
+• Push your project to GitHub (or another Git host).
+• Sign up / log in on Vercel and connect that repo.
+• Vercel will see it’s a Next.js project and build it automatically. No extra
+  setup needed. Your site will get a URL you can share.
+
+
+3. WHAT EACH FILE IS FOR
+================================================================================
+
+FILES IN THE ROOT (MAIN FOLDER)
+-------------------------------
+• package.json — Lists the project name, the commands (dev, build, start, lint)
+  and all the packages (Next.js, React, Tailwind, etc.). Needed for npm install
+  and running the project.
+
+• tsconfig.json — Tells TypeScript how to work and how to understand the @/*
+  imports. Don’t change unless you know what you’re doing.
+
+• next.config.mjs — Settings for Next.js. Right now it’s empty but the file
+  must exist for Next to run.
+
+• tailwind.config.ts — Tells Tailwind which files to read for class names and
+  where the red accent colour and font names are. Change the red colour here
+  if you want a different accent.
+
+• postcss.config.mjs — Connects Tailwind to the build process. Required for
+  styles to work.
+
+• .eslintrc.json — Rules for the linter (npm run lint). Keeps code style
+  consistent.
+
+• .gitignore — Tells Git which files or folders not to upload (e.g. node_modules,
+  .next). Keeps your repo clean.
+
+• README.md — Short instructions for running, building, and deploying. For you
+  or anyone else opening the project.
+
+• DOCUMENTATION.txt — This file. Explains everything in one place.
+
+
+FILES INSIDE app/
+-----------------
+• layout.tsx — The “wrapper” for every page. It adds the top bar (Navbar),
+  the bottom bar (Footer), and loads the fonts. All pages use this layout.
+
+• globals.css — Global styles: Tailwind, the red colour, and the .font-heading
+  class. Only this file is imported for global CSS.
+
+• page.tsx — The home page (when someone goes to your site’s main URL). Has
+  the big headline, newsletter form, a few project previews, a short about
+  teaser, and another newsletter section at the bottom.
+
+• about/page.tsx — The “About” page. Intro, bio text, milestones list,
+  values/philosophy, and newsletter form. Edit the placeholder text here.
+
+• projects/page.tsx — The “Projects” page. List of project cards (title,
+  description, category). Edit the placeholder projects here.
+
+
+FILES INSIDE components/
+-------------------------
+• Navbar.tsx — The top bar on every page: “Arvind Rathor”, links to Home,
+  About, Projects, and a Newsletter button. On small screens it shows a menu
+  icon that opens/closes the links.
+
+• Footer.tsx — The bottom bar: your name, year, same links and Newsletter link.
+  Same on every page.
+
+• PageContainer.tsx — A simple wrapper that keeps content from getting too
+  wide and adds padding on the sides. Used on About and Projects; Home uses
+  it inside each section.
+
+• SectionHeading.tsx — A reusable block: big title + optional small subtitle.
+  Used to keep section headers looking the same everywhere.
+
+• NewsletterSignupForm.tsx — The email box and “Subscribe” button. Right now
+  it only shows “Subscribed” and clears the box when you click; it doesn’t
+  send data anywhere. Later you can connect it to ConvertKit, Mailchimp,
+  Beehiiv, etc.
+
+• ProjectCard.tsx — One project block: category (optional), title, description,
+  and “View Project” link. Used on the home page (a few projects) and on the
+  full Projects page.
+
+• CTASection.tsx — A full section that again shows the newsletter form (title
+  + form). Used at the bottom of Home, About, and Projects so people can
+  subscribe. The “Newsletter” link in the nav jumps to this section (id=
+  newsletter).
+
+
+FOLDER public/
+--------------
+• Empty for now. If you add a photo or favicon, put the file here and refer
+  to it as /filename in your code. Not required for the current placeholder
+  site.
+
+
+4. WHAT EACH PAGE SHOWS (IN SHORT)
+================================================================================
+
+HOME (/)
+  Big headline and subheadline → Newsletter form → A few project cards →
+  Short “about” paragraph and link to About page → Newsletter form again at
+  the bottom.
+
+ABOUT (/about)
+  Page title and intro → Bio paragraphs → Milestones (year + short text) →
+  Values / philosophy bullets → Newsletter form at the bottom.
+
+PROJECTS (/projects)
+  Page title and intro → List of project cards (title, description, category,
+  “View Project”) → Newsletter form at the bottom.
+
+
+5. COLOURS AND FONTS (QUICK REFERENCE)
+================================================================================
+
+• Background: White
+• Text and borders: Black
+• Accent (buttons, links, highlights): Red — #D90429
+  Change it in: tailwind.config.ts and app/globals.css
+
+• Normal text font: Switzer
+• Big titles and buttons font: Khand
+
+
+6. WHAT TO EDIT WHEN YOU CUSTOMISE
+================================================================================
+
+• Change any placeholder text — In app/page.tsx, app/about/page.tsx, and
+  app/projects/page.tsx. Search for “placeholder” to find it quickly.
+
+• Change or add projects — Same files; edit the list of project objects (title,
+  description, category).
+
+• Connect the newsletter to a real service — Edit components/NewsletterSignupForm.tsx
+  and add a call to your provider’s API when the user clicks Subscribe (or use
+  their embed code).
+
+• Change the red accent colour — In tailwind.config.ts (accent) and in
+  app/globals.css (--color-accent).
+
+• Add images — Put files in the public/ folder and use them like /yourfile.jpg
+  in your code.
+
+• Change page titles and descriptions for Google — Edit the “metadata” at the
+  top of each page file in app/ (page.tsx, about/page.tsx, projects/page.tsx).
+
+
+7. WHAT THIS SITE DOES *NOT* HAVE (ON PURPOSE)
+================================================================================
+
+No database, no login, no blog system, no contact form that sends emails by
+itself, no admin panel, no dark mode switch, no sliders or fancy animations.
+It’s a simple, static-style portfolio so it’s easy to edit and put online.
+
+
+================================================================================
+End of guide. Update this file when you add or remove something important.
+================================================================================
